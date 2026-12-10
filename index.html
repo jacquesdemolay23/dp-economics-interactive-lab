@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Circular Flow Economy Lab | DP Economics</title>
+<style>
+:root{--ink:#172536;--muted:#5b6877;--paper:#f4f6f8;--card:#fff;--line:#dce2e8;--blue:#225b91;--blue2:#e9f2fb;--green:#24734d;--green2:#eaf6ef;--amber:#8a5a12;--amber2:#fff4df;--red:#a13b3b}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:#142b43;color:white;padding:30px max(20px,calc((100% - 1100px)/2)) 26px}header p{color:#d6e2ed;max-width:760px;margin:8px 0 0}header .eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:.75rem;color:#b9d2e8;font-weight:700}
+main{max-width:1100px;margin:22px auto;padding:0 18px 60px}.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}.tab{border:1px solid var(--line);background:white;color:var(--ink);padding:10px 14px;border-radius:10px;font-weight:650;cursor:pointer}.tab[aria-selected=true]{background:var(--blue);color:white;border-color:var(--blue)}
+.panel{display:none}.panel.active{display:block}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:0 0 16px;box-shadow:0 2px 8px #1725360a}.card h2,.card h3{margin-top:0;line-height:1.25}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.sector{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fbfcfd}.sector strong{display:block}.flow{border-left:4px solid var(--blue);padding:10px 12px;background:var(--blue2);border-radius:0 9px 9px 0;margin:9px 0}.flow.money{border-color:#b27622;background:var(--amber2)}.flow.real{border-color:var(--green);background:var(--green2)}
+button,.button{font:inherit}.action{background:var(--blue);color:white;border:0;border-radius:9px;padding:10px 15px;font-weight:650;cursor:pointer}.secondary{background:white;color:var(--blue);border:1px solid var(--blue)}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #f2bf54;outline-offset:2px}
+select,input[type=number],textarea{width:100%;border:1px solid #bfc9d3;border-radius:8px;padding:10px;font:inherit;background:white}label{display:block;font-weight:650;margin:10px 0 5px}textarea{min-height:82px;resize:vertical}.feedback{padding:11px 13px;border-radius:9px;margin-top:10px;display:none}.feedback.show{display:block}.good{background:var(--green2);color:#185a39}.try{background:var(--amber2);color:#744b0e}.bad{background:#fbecec;color:#852c2c}
+.options{display:grid;gap:8px;margin:12px 0}.option{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);padding:10px;border-radius:9px;background:white}.option input{margin-top:5px}
+.metric{font-size:1.8rem;font-weight:750;letter-spacing:-.03em}.metric small{font-size:.85rem;font-weight:500;color:var(--muted);letter-spacing:0}.bar{height:12px;background:#e8edf1;border-radius:99px;overflow:hidden;margin:8px 0}.bar span{display:block;height:100%;background:var(--blue);width:50%;transition:width .2s}
+.step{border-left:3px solid var(--line);padding:4px 0 12px 14px;margin:8px 0}.step b{display:block;font-size:.9rem;color:var(--blue)}
+.pill{display:inline-block;padding:3px 8px;border-radius:99px;background:#edf1f5;color:#435365;font-size:.78rem;font-weight:700}
+footer{color:var(--muted);font-size:.85rem;text-align:center;padding:22px}
+@media(max-width:600px){header{padding:24px 18px}.card{padding:16px}.tab{flex:1 1 42%}}
+</style>
+</head>
+<body>
+<header>
+ <div class="eyebrow">DP Economics • Interactive inquiry</div>
+ <h1 style="margin:6px 0 0;font-size:clamp(1.8rem,4vw,2.7rem)">Circular Flow Economy Lab</h1>
+ <p>If everyone's spending becomes someone else's income, what causes the economy to expand or contract? Build the model, test its flows and explain how an economic shock may spread.</p>
+</header>
+<main>
+<nav class="tabs" aria-label="Learning activities">
+ <button class="tab" aria-selected="true" data-tab="model">1. Build the model</button>
+ <button class="tab" aria-selected="false" data-tab="flows">2. Trace the flows</button>
+ <button class="tab" aria-selected="false" data-tab="balance">3. Test equilibrium</button>
+ <button class="tab" aria-selected="false" data-tab="shock">4. Shock investigation</button>
+ <button class="tab" aria-selected="false" data-tab="challenge">5. Check understanding</button>
+</nav>
+
+<section class="panel active" id="model">
+ <div class="card">
+  <span class="pill">Start with two sectors</span>
+  <h2>How do households and firms depend on each other?</h2>
+  <p>Choose the model. Notice that <b>real flows</b> (resources, goods and services) move in the opposite direction to the <b>monetary flows</b> (factor incomes and expenditure).</p>
+  <label for="modelType">Model</label>
+  <select id="modelType"><option value="two">Two-sector economy</option><option value="five">Five-sector economy</option></select>
+  <div id="sectors" class="grid" style="margin-top:14px"></div>
+ </div>
+ <div class="card">
+  <h3>Core flows in the two-sector model</h3>
+  <div class="flow real"><b>Real flow →</b> Households supply land, labour, capital and entrepreneurship to firms.</div>
+  <div class="flow money"><b>Monetary flow ←</b> Firms pay wages, rent, interest and profit to households (factor incomes).</div>
+  <div class="flow real"><b>Real flow ←</b> Firms supply goods and services to households.</div>
+  <div class="flow money"><b>Monetary flow →</b> Households make consumer expenditure; this becomes revenue for firms.</div>
+  <p class="muted">Try explaining why each pair of flows moves in opposite directions. The diagram is simplified: it shows the relationships, not every transaction in a real economy.</p>
+ </div>
+ <div class="card">
+  <h3>Three ways of measuring the same production</h3>
+  <div class="grid">
+   <div class="sector"><b>National output</b><p class="muted">The value of goods and services produced.</p></div>
+   <div class="sector"><b>National income</b><p class="muted">The income generated by producing that output.</p></div>
+   <div class="sector"><b>National expenditure</b><p class="muted">Expenditure on that output.</p></div>
+  </div>
+  <p>In the simplified model, these are equal as an <b>accounting identity</b> when consistently measured. This does not mean they remain constant over time.</p>
+ </div>
+</section>
+
+<section class="panel" id="flows">
+ <div class="card">
+  <span class="pill">Investigation</span><h2>Is it a leakage, an injection or neither?</h2>
+  <p>Classify each transaction. Think about whether it withdraws spending from domestic expenditure on current domestic output, adds expenditure to it, or is another domestic flow.</p>
+  <div id="classQuestion"></div>
+  <div class="options" id="classOptions"></div>
+  <button class="action" id="checkClass">Check answer</button>
+  <button class="action secondary" id="nextClass">Next transaction</button>
+  <div class="feedback" id="classFeedback" role="status" aria-live="polite"></div>
+  <p class="muted" id="classProgress"></p>
+ </div>
+ <div class="card">
+  <h3>Remember the six principal flows</h3>
+  <div class="grid">
+   <div class="sector"><b>Leakages (withdrawals)</b><p><b>S</b> — Saving: income not spent on current consumption.</p><p><b>T</b> — Taxation: income paid to government in taxes.</p><p><b>M</b> — Imports: spending on goods and services produced abroad.</p></div>
+   <div class="sector"><b>Injections (additions)</b><p><b>I</b> — Investment: firms' spending on capital goods, such as new machinery.</p><p><b>G</b> — Government purchases of currently produced goods and services.</p><p><b>X</b> — Exports: foreign buyers' spending on domestically produced goods and services.</p></div>
+  </div>
+  <p class="muted">Saving does not mean money disappears. Financial institutions connect savers and borrowers. The effect of taxation also depends partly on how government uses its revenue.</p>
+ </div>
+</section>
+
+<section class="panel" id="balance">
+ <div class="card">
+  <span class="pill">Simplified model</span><h2>When does national income reach equilibrium?</h2>
+  <p>Adjust the hypothetical values. Compare total planned injections with total leakages. These values are practice data, not current economic statistics.</p>
+  <div class="grid">
+   <div class="sector"><h3>Leakages</h3>
+    <label for="saving">Saving (S)</label><input type="number" id="saving" min="0" max="100" value="20">
+    <label for="tax">Taxation (T)</label><input type="number" id="tax" min="0" max="100" value="15">
+    <label for="imports">Imports (M)</label><input type="number" id="imports" min="0" max="100" value="10">
+    <div class="metric" id="leakTotal">45 <small>units</small></div>
+   </div>
+   <div class="sector"><h3>Injections</h3>
+    <label for="investment">Investment (I)</label><input type="number" id="investment" min="0" max="100" value="15">
+    <label for="government">Government purchases (G)</label><input type="number" id="government" min="0" max="100" value="20">
+    <label for="exports">Exports (X)</label><input type="number" id="exports" min="0" max="100" value="10">
+    <div class="metric" id="injTotal">45 <small>units</small></div>
+   </div>
+  </div>
+  <div class="card" style="margin-top:16px;background:#f8fafc">
+   <div class="grid">
+    <div><div class="muted">Injections − leakages</div><div class="metric" id="difference">0 <small>units</small></div></div>
+    <div><div class="muted">Model indication</div><div class="metric" style="font-size:1.2rem" id="balanceStatus">Equilibrium</div></div>
+   </div>
+   <div class="bar"><span id="balanceBar"></span></div>
+   <p id="balanceText">Planned injections equal leakages in this simplified model.</p>
+  </div>
+  <p class="muted"><b>Important:</b> This comparison illustrates the equilibrium condition. It does not calculate a change in GDP, predict its size, or prove what will happen when one flow changes in isolation. Other flows and behavioural responses matter.</p>
+ </div>
+ <div class="card">
+  <h3>Explain the relationship</h3>
+  <p>Complete this thought in your own words: Why does equilibrium not mean that no money is moving?</p>
+  <textarea placeholder="At equilibrium, money continues to..." id="equilibriumAnswer"></textarea>
+ </div>
+</section>
+
+<section class="panel" id="shock">
+ <div class="card">
+  <span class="pill">Group investigation</span><h2>Follow an economic shock through the circular flow</h2>
+  <p>Choose a scenario. Your job is not just to name the flow that changes. Trace how the initial change may affect households, firms, factor incomes and subsequent expenditure. Then identify a limitation.</p>
+  <label for="scenario">Scenario</label>
+  <select id="scenario">
+   <option value="tax">The government raises income taxes to reduce its budget deficit. Government spending remains unchanged.</option>
+   <option value="imports">Households increasingly buy imported electronics instead of domestically produced alternatives.</option>
+   <option value="exports">An economic boom in a major trading partner increases demand for goods produced domestically.</option>
+  </select>
+  <div class="sector" id="scenarioPrompts" style="margin-top:12px"></div>
+ </div>
+ <div class="card">
+  <h3>Build your causal explanation</h3>
+  <div class="step"><b>1. Initial change</b><textarea id="shock1" placeholder="What changes first in the economy?"></textarea></div>
+  <div class="step"><b>2. Direct effect on a flow</b><textarea id="shock2" placeholder="Which flow changes directly? Is it a leakage, an injection or another flow?"></textarea></div>
+  <div class="step"><b>3. Effect on households and/or firms</b><textarea id="shock3" placeholder="Consider revenue, disposable income, production or demand."></textarea></div>
+  <div class="step"><b>4. Employment, factor incomes and subsequent expenditure</b><textarea id="shock4" placeholder="How might the change spread through further rounds of spending?"></textarea></div>
+  <div class="step"><b>5. Possible effect on national income</b><textarea id="shock5" placeholder="What is your reasoned prediction? Avoid claiming certainty."></textarea></div>
+  <div class="step"><b>6. Test your reasoning</b><textarea id="shock6" placeholder="What assumption are you making? What might limit or change the outcome?"></textarea></div>
+  <button class="action" id="copyChain">Copy my explanation</button>
+  <span class="muted" id="copyStatus" role="status"></span>
+ </div>
+ <div class="card">
+  <h3>Challenge another group's explanation</h3>
+  <ul><li>What assumption are you making?</li><li>Could households or firms respond differently?</li><li>Could another injection or leakage change at the same time?</li><li>Does this change necessarily reduce or increase total national income?</li><li>What might limit subsequent rounds of expenditure?</li></ul>
+ </div>
+</section>
+
+<section class="panel" id="challenge">
+ <div class="card">
+  <span class="pill">Independent check</span><h2>Can you explain the model?</h2>
+  <p>Answer the questions. Read the feedback and try again if needed.</p>
+  <div id="quiz"></div>
+  <button class="action" id="checkQuiz">Check my answers</button>
+  <div class="feedback" id="quizFeedback" role="status" aria-live="polite"></div>
+ </div>
+ <div class="card">
+  <h3>Exit ticket — Does all government spending work in the same way?</h3>
+  <p>A student claims: “Government spending is an injection into the circular flow. Therefore, unemployment benefits must increase national output in exactly the same way as government spending on a new hospital.”</p>
+  <p>Evaluate this statement. Your response should distinguish transfer payments from government purchases, explain why transfers are not counted directly as government purchases in the expenditure approach to GDP, and explain how transfers may nevertheless influence consumption and national income indirectly.</p>
+  <textarea id="exitTicket" placeholder="Your evaluation..."></textarea>
+ </div>
+ <div class="card">
+  <h3>Self-assessment</h3>
+  <div id="checklist">
+   <label><input type="checkbox"> I can construct a two-sector circular flow diagram.</label>
+   <label><input type="checkbox"> I can distinguish real flows from monetary flows.</label>
+   <label><input type="checkbox"> I can explain why national income, output and expenditure are equal as an accounting identity.</label>
+   <label><input type="checkbox"> I can identify saving, taxation and imports as leakages.</label>
+   <label><input type="checkbox"> I can identify investment, government purchases and exports as injections.</label>
+   <label><input type="checkbox"> I can explain the equilibrium condition: I + G + X = S + T + M.</label>
+   <label><input type="checkbox"> I can trace an economic shock and identify assumptions and limitations.</label>
+  </div>
+ </div>
+</section>
+<footer>DP Economics learning tool • Use the model to develop explanations, not to replace evidence or evaluation.</footer>
+</main>
+<script>
+const tabs=[...document.querySelectorAll('.tab')];
+tabs.forEach(b=>b.addEventListener('click',()=>{tabs.forEach(x=>x.setAttribute('aria-selected',String(x===b)));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===b.dataset.tab));}));
+const sectorData={two:[['Households','Consume goods and services; supply factors of production.'],['Firms','Use factors of production to produce goods and services.']],five:[['Households','Consume goods and services; supply factors of production; save and pay taxes.'],['Firms','Produce goods and services; invest in capital goods.'],['Government','Collects taxes and purchases currently produced goods and services.'],['Financial institutions','Connect savers and borrowers.'],['Foreign sector','Represents transactions with the rest of the world, including imports and exports.']]};
+function renderSectors(){document.getElementById('sectors').innerHTML=sectorData[document.getElementById('modelType').value].map(s=>'<div class="sector"><strong>'+s[0]+'</strong><span class="muted">'+s[1]+'</span></div>').join('');}
+document.getElementById('modelType').addEventListener('change',renderSectors);renderSectors();
+const classifications=[
+ {q:'A household deposits part of its income in a bank.',a:'leakage',why:'Saving (S) is income not spent on current consumption. The money does not disappear; financial institutions connect savers and borrowers.'},
+ {q:'An employee pays income tax.',a:'leakage',why:'Taxation (T) is a withdrawal from the domestic circular flow. The wider effect depends partly on how government uses the revenue.'},
+ {q:'A household buys a television manufactured abroad.',a:'leakage',why:'Imports (M) are spending on goods produced abroad; that imported portion does not directly generate income for domestic producers.'},
+ {q:'A household buys a meal produced by a domestic restaurant.',a:'neither',why:'This is domestic consumer expenditure: money flows from households to a domestic firm. It is not one of the three principal leakages or injections.'},
+ {q:'A firm buys new machinery.',a:'injection',why:'Investment (I) is an injection: firm spending on capital goods adds expenditure to the domestic circular flow.'},
+ {q:'The government pays a construction company to build a school.',a:'injection',why:'This is government spending (G) on a currently produced good/service, so it is an injection.'},
+ {q:'A foreign customer buys a product manufactured domestically.',a:'injection',why:'Exports (X) are expenditure by foreign buyers on domestically produced goods and services.'},
+ {q:'A domestic household buys a new car manufactured domestically.',a:'neither',why:'This is domestic household consumption expenditure, not one of the three principal injections (I, G, X).'}
+];
+let classIndex=0;
+function showClass(){const q=classifications[classIndex];document.getElementById('classQuestion').innerHTML='<h3>Transaction '+(classIndex+1)+' of '+classifications.length+'</h3><p>'+q.q+'</p>';document.getElementById('classOptions').innerHTML=[['leakage','Leakage'],['injection','Injection'],['neither','Neither — another domestic flow']].map(([v,t])=>'<label class="option"><input type="radio" name="classAnswer" value="'+v+'"><span>'+t+'</span></label>').join('');document.getElementById('classFeedback').className='feedback';document.getElementById('classProgress').textContent='Work through all transactions and explain the reason for each classification.';}
+document.getElementById('checkClass').addEventListener('click',()=>{const v=document.querySelector('input[name=classAnswer]:checked');const f=document.getElementById('classFeedback');if(!v){f.className='feedback show try';f.textContent='Choose a classification first.';return;}const q=classifications[classIndex];f.className='feedback show '+(v.value===q.a?'good':'try');f.textContent=(v.value===q.a?'Correct. ':'Not quite. ')+q.why;});
+document.getElementById('nextClass').addEventListener('click',()=>{classIndex=(classIndex+1)%classifications.length;showClass();});showClass();
+const fields=['saving','tax','imports','investment','government','exports'];
+function updateBalance(){const n=Object.fromEntries(fields.map(id=>[id,Math.max(0,Number(document.getElementById(id).value)||0)]));const l=n.saving+n.tax+n.imports,i=n.investment+n.government+n.exports,d=i-l;document.getElementById('leakTotal').innerHTML=l+' <small>units</small>';document.getElementById('injTotal').innerHTML=i+' <small>units</small>';document.getElementById('difference').innerHTML=(d>0?'+':'')+d+' <small>units</small>';document.getElementById('balanceStatus').textContent=d===0?'Equilibrium':d>0?'Injections exceed leakages':'Leakages exceed injections';document.getElementById('balanceText').textContent=d===0?'Planned injections equal leakages in this simplified model.':d>0?'Injections are greater than leakages. Other things equal, this is associated with upward pressure on national income.':'Leakages are greater than injections. Other things equal, this is associated with downward pressure on national income.';document.getElementById('balanceBar').style.width=Math.max(3,Math.min(100,50+d/2))+'%';}
+fields.forEach(id=>document.getElementById(id).addEventListener('input',updateBalance));updateBalance();
+const scenarioInfo={
+ tax:['Direct change: taxation (T) increases.','Possible chain: higher income taxes may reduce household disposable income → consumption may fall → domestic firms may receive less revenue → production, employment or factor incomes may be affected → subsequent expenditure may change.','Limitation: households may not reduce consumption by the same amount; government spending is unchanged in the scenario, but other factors and responses still matter.'],
+ imports:['Direct change: imports (M) increase as imported goods replace domestic alternatives.','Possible chain: a larger share of household spending goes to foreign producers → domestic firms may receive less expenditure → revenue, production, employment or factor incomes may be affected → subsequent expenditure may change.','Limitation: the effect may differ if purchases are additional rather than substitutes, and domestic firms may sell other products or export.'],
+ exports:['Direct change: exports (X) increase.','Possible chain: foreign demand raises expenditure on domestic output → domestic firms may receive more revenue → firms may increase production or employment → factor incomes may rise → further household expenditure may follow.','Limitation: firms may lack spare capacity, import inputs, save profits, or face other changes that offset the initial effect.']
+};
+function renderScenario(){const x=scenarioInfo[document.getElementById('scenario').value];document.getElementById('scenarioPrompts').innerHTML='<b>Investigation prompts</b><p>'+x[0]+'</p><p>'+x[1]+'</p><p><b>Test your prediction:</b> '+x[2]+'</p>';}
+document.getElementById('scenario').addEventListener('change',renderScenario);renderScenario();
+document.getElementById('copyChain').addEventListener('click',async()=>{const names=['Initial change','Direct effect on a flow','Effect on households/firms','Employment, factor incomes and subsequent expenditure','Possible effect on national income','Assumptions and limitations'];const out=names.map((n,i)=>n+': '+document.getElementById('shock'+(i+1)).value).join('\n\n');try{await navigator.clipboard.writeText(out);document.getElementById('copyStatus').textContent='Copied.';}catch(e){document.getElementById('copyStatus').textContent='Clipboard access unavailable in this browser. You can select and copy your responses manually.';}});
+const quizData=[
+ {q:'Which pair correctly identifies the three principal leakages?',opts:['Saving, taxation and imports','Investment, government spending and exports','Wages, rent and profit'],a:0,why:'Saving (S), taxation (T) and imports (M) are leakages.'},
+ {q:'Which statement describes a real flow?',opts:['Households pay consumer expenditure to firms.','Firms supply goods and services to households.','Firms pay wages to households.'],a:1,why:'Goods and services are real flows. Payments and expenditure are monetary flows.'},
+ {q:'In the simplified model, what is the equilibrium condition?',opts:['I + G + X = S + T + M','S + T + M = 0','National income must not change at any time.'],a:0,why:'Planned injections equal leakages: I + G + X = S + T + M.'},
+ {q:'Does equilibrium mean no money is moving?',opts:['Yes; all transactions stop.','No; injections and leakages are equal while flows continue.','Yes; households keep all income as cash.'],a:1,why:'Equilibrium is a relationship between planned injections and leakages, not an absence of economic activity.'}
+];
+document.getElementById('quiz').innerHTML=quizData.map((q,i)=>'<div class="sector" style="margin:12px 0"><b>'+(i+1)+'. '+q.q+'</b><div class="options">'+q.opts.map((o,j)=>'<label class="option"><input type="radio" name="quiz'+i+'" value="'+j+'"><span>'+o+'</span></label>').join('')+'</div><div class="muted" id="quizWhy'+i+'"></div></div>').join('');
+document.getElementById('checkQuiz').addEventListener('click',()=>{let score=0,answered=0;quizData.forEach((q,i)=>{const v=document.querySelector('input[name=quiz'+i+']:checked');const el=document.getElementById('quizWhy'+i);if(v){answered++;if(Number(v.value)===q.a)score++;el.textContent=(Number(v.value)===q.a?'Correct. ':'Review: ')+q.why;}else el.textContent='Choose an answer. '+q.why;});const f=document.getElementById('quizFeedback');f.className='feedback show '+(score===quizData.length?'good':'try');f.textContent='You answered '+score+' of '+quizData.length+' correctly ('+answered+' attempted). Review the explanations, then try again.';});
+</script>
+</body>
+</html>
