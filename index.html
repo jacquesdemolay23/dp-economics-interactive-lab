@@ -101,36 +101,50 @@ footer{color:var(--muted);font-size:.85rem;text-align:center;padding:22px}.diagr
    <button type="button" id="showMoneyFlows" aria-pressed="false">Monetary flows</button>
   </div>
   <div class="diagram-wrap">
-   <svg viewBox="0 0 760 390" role="img" aria-labelledby="cfd-title cfd-desc">
+   <svg viewBox="0 0 1000 480" role="img" aria-labelledby="cfd-title cfd-desc">
     <title id="cfd-title">Two-sector circular flow diagram</title>
-    <desc id="cfd-desc">Households supply factors of production to firms and receive factor incomes. Firms supply goods and services to households, who pay consumer expenditure to firms. Solid green arrows show real flows; dashed amber arrows show monetary flows.</desc>
+    <desc id="cfd-desc">Households supply factors of production to firms and receive factor incomes. Firms supply goods and services to households, who pay consumer expenditure to firms. Solid green arrows show real flows; dashed brown-gold arrows show monetary flows.</desc>
     <defs>
      <marker id="cf-real-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#24734d"/></marker>
-     <marker id="cf-money-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b27622"/></marker>
+     <marker id="cf-money-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9a6a24"/></marker>
     </defs>
-    <rect class="node" x="255" y="24" width="250" height="82" rx="14"/>
-    <text class="node-title" x="380" y="58" text-anchor="middle">HOUSEHOLDS</text>
-    <text class="node-sub" x="380" y="82" text-anchor="middle">Consume • supply factors</text>
-    <rect class="node node-firm" x="255" y="284" width="250" height="82" rx="14"/>
-    <text class="node-title" x="380" y="318" text-anchor="middle">FIRMS</text>
-    <text class="node-sub" x="380" y="342" text-anchor="middle">Produce • employ factors</text>
-    <path id="factorReal" class="real-line" d="M270 100 C115 130 115 260 270 292" marker-end="url(#cf-real-arrow)"/>
-    <text class="flow-label real-text" x="24" y="174">REAL FLOW</text>
-    <text class="guide" x="24" y="195">Factors of production</text>
-    <text class="guide" x="24" y="214">land • labour • capital</text>
-    <text class="guide" x="24" y="233">• entrepreneurship</text>
-    <path id="incomeMoney" class="money-line" d="M490 292 C645 260 645 130 490 100" marker-end="url(#cf-money-arrow)"/>
-    <text class="flow-label money-text" x="560" y="174">MONEY FLOW</text>
-    <text class="guide" x="560" y="195">Factor incomes</text>
-    <text class="guide" x="560" y="214">wages • rent</text>
-    <text class="guide" x="560" y="233">interest • profit</text>
-    <path id="spendingMoney" class="money-line" d="M300 110 C225 145 225 245 300 280" marker-end="url(#cf-money-arrow)"/>
-    <text class="flow-label money-text" x="190" y="145" text-anchor="middle">Consumer</text>
-    <text class="guide" x="190" y="164" text-anchor="middle">expenditure</text>
-    <path id="goodsReal" class="real-line" d="M460 280 C535 245 535 145 460 110" marker-end="url(#cf-real-arrow)"/>
-    <text class="flow-label real-text" x="470" y="266" text-anchor="middle">Goods &amp;</text>
-    <text class="guide" x="470" y="285" text-anchor="middle">services</text>
-    <text class="guide" x="380" y="386" text-anchor="middle">Real flows move in the opposite direction to monetary flows.</text>
+
+    <!-- The two sectors -->
+    <rect class="node" x="375" y="30" width="250" height="80" rx="14"/>
+    <text class="node-title" x="500" y="64" text-anchor="middle">HOUSEHOLDS</text>
+    <text class="node-sub" x="500" y="88" text-anchor="middle">Consume • supply factors</text>
+    <rect class="node node-firm" x="375" y="350" width="250" height="80" rx="14"/>
+    <text class="node-title" x="500" y="384" text-anchor="middle">FIRMS</text>
+    <text class="node-sub" x="500" y="408" text-anchor="middle">Produce • employ factors</text>
+
+    <!-- Left: factors move down; factor incomes move up -->
+    <path id="factorReal" class="real-line" d="M320 125 C300 185 300 285 320 340" marker-end="url(#cf-real-arrow)"/>
+    <path id="incomeMoney" class="money-line" d="M350 340 C370 285 370 185 350 125" marker-end="url(#cf-money-arrow)"/>
+
+    <!-- Right: goods and services move up; consumer expenditure moves down -->
+    <path id="goodsReal" class="real-line" d="M650 340 C670 285 670 185 650 125" marker-end="url(#cf-real-arrow)"/>
+    <path id="spendingMoney" class="money-line" d="M680 125 C700 185 700 285 680 340" marker-end="url(#cf-money-arrow)"/>
+
+    <!-- Labels sit in dedicated columns, clear of every curved line and arrowhead -->
+    <text class="flow-label real-text" x="28" y="190">REAL FLOW</text>
+    <text class="flow-label real-text" x="28" y="214">Factors of production</text>
+    <text class="guide" x="28" y="238">land • labour • capital •</text>
+    <text class="guide" x="28" y="258">entrepreneurship</text>
+
+    <text class="flow-label money-text" x="28" y="285">MONETARY FLOW</text>
+    <text class="flow-label money-text" x="28" y="309">Factor incomes</text>
+    <text class="guide" x="28" y="333">wages • rent • interest • profit</text>
+
+    <text class="flow-label real-text" x="715" y="190">REAL FLOW</text>
+    <text class="flow-label real-text" x="715" y="214">Goods &amp; services</text>
+    <text class="guide" x="715" y="238">Firms supply output to</text>
+    <text class="guide" x="715" y="258">households</text>
+
+    <text class="flow-label money-text" x="715" y="285">MONETARY FLOW</text>
+    <text class="flow-label money-text" x="715" y="309">Consumer expenditure</text>
+    <text class="guide" x="715" y="333">Households pay firms</text>
+
+    <text class="guide" x="500" y="466" text-anchor="middle">Real flows move in the opposite direction to monetary flows.</text>
    </svg>
    <p class="diagram-caption">Read each arrow from its starting point to its arrowhead. Solid green = real flow; dashed amber = monetary flow.</p>
   </div>
