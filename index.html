@@ -18,6 +18,23 @@ select,input[type=number],textarea{width:100%;border:1px solid #bfc9d3;border-ra
 .pill{display:inline-block;padding:3px 8px;border-radius:99px;background:#edf1f5;color:#435365;font-size:.78rem;font-weight:700}
 footer{color:var(--muted);font-size:.85rem;text-align:center;padding:22px}.diagram-wrap{margin:18px 0 8px;padding:10px;border:1px solid var(--line);border-radius:12px;background:#fbfcfd;overflow:hidden}.diagram-wrap svg{display:block;width:100%;height:auto;min-width:0}.diagram-caption{font-size:.88rem;color:var(--muted);margin:8px 4px 2px}.diagram-wrap .node{fill:#fff;stroke:#225b91;stroke-width:2.5}.diagram-wrap .node-firm{stroke:#24734d}.diagram-wrap .node-title{font:700 21px system-ui,sans-serif;fill:#172536}.diagram-wrap .node-sub{font:14px system-ui,sans-serif;fill:#5b6877}.diagram-wrap .flow-label{font:700 15px system-ui,sans-serif}.diagram-wrap .real-line{stroke:#24734d;stroke-width:4;fill:none}.diagram-wrap .money-line{stroke:#b27622;stroke-width:4;fill:none;stroke-dasharray:9 5}.diagram-wrap .real-text{fill:#185a39}.diagram-wrap .money-text{fill:#80520f}.diagram-wrap .guide{font:13px system-ui,sans-serif;fill:#5b6877}@media(max-width:600px){.diagram-wrap{padding:4px}.diagram-wrap .node-title{font-size:19px}.diagram-wrap .flow-label{font-size:14px}}
 @media(max-width:600px){header{padding:24px 18px}.card{padding:16px}.tab{flex:1 1 42%}}
+
+/* Inquiry and interactive model additions */
+.challenge-prompt{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:14px;margin:12px 0}
+.choice-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:9px;margin:12px 0}
+.choice{display:flex;gap:9px;align-items:flex-start;background:white;border:1px solid var(--line);border-radius:9px;padding:11px}
+.choice input{margin-top:5px}
+.flow-controls{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.flow-controls button[aria-pressed=true]{background:var(--blue);color:white}
+.flow-controls button{border:1px solid var(--blue);border-radius:8px;background:white;color:var(--blue);padding:8px 12px;font-weight:650;cursor:pointer}
+.flow-detail{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:14px;margin-top:10px;min-height:82px}
+.flow-pick{display:block;width:100%;text-align:left;background:white;border:1px solid var(--line);border-radius:9px;padding:11px;margin:7px 0;cursor:pointer;color:var(--ink)}
+.flow-pick[aria-pressed=true]{border:2px solid var(--blue);background:var(--blue2)}
+.model-flow-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
+.diagram-wrap .hidden-flow{opacity:.12}
+.diagram-wrap .highlight-flow{opacity:1;filter:drop-shadow(0 0 3px #f2bf54)}
+@media(max-width:600px){.flow-controls button{flex:1 1 42%}}
+
 </style>
 </head>
 <body>
@@ -36,6 +53,26 @@ footer{color:var(--muted);font-size:.85rem;text-align:center;padding:22px}.diagr
 </nav>
 
 <section class="panel active" id="model">
+
+ <div class="card" id="midori-start">
+  <span class="pill">Opening challenge • Midori</span>
+  <h2>What happens when a town starts saving more?</h2>
+  <p>Imagine households in Midori become worried about the future. Many decide to save more of their income and reduce their spending at local businesses.</p>
+  <div class="challenge-prompt"><b>Before you study the model, make a prediction.</b>
+   <p>What might happen next? Select the outcomes you think are plausible, then explain your reasoning.</p>
+   <div class="choice-grid">
+    <label class="choice"><input type="checkbox" name="midori-prediction" value="Firms may receive less revenue."><span>Firms may receive less revenue.</span></label>
+    <label class="choice"><input type="checkbox" name="midori-prediction" value="Workers' incomes may be affected."><span>Workers' incomes may be affected.</span></label>
+    <label class="choice"><input type="checkbox" name="midori-prediction" value="All firms will immediately close."><span>All firms will immediately close.</span></label>
+    <label class="choice"><input type="checkbox" name="midori-prediction" value="The effects may spread to people beyond the original savers."><span>The effects may spread to people beyond the original savers.</span></label>
+   </div>
+   <label for="midoriFirst">Why do you think this might happen?</label>
+   <textarea id="midoriFirst" placeholder="One household's decision could affect others because..."></textarea>
+   <button class="action" id="saveMidori">Save my first prediction</button>
+   <div class="feedback" id="midoriFeedback" role="status"></div>
+  </div>
+  <p class="muted">Keep this prediction. You will return to it after tracing the circular flow.</p>
+ </div>
  <div class="card">
   <span class="pill">Start with two sectors</span>
   <h2>How do households and firms depend on each other?</h2>
@@ -44,12 +81,25 @@ footer{color:var(--muted);font-size:.85rem;text-align:center;padding:22px}.diagr
   <select id="modelType"><option value="two">Two-sector economy</option><option value="five">Five-sector economy</option></select>
   <div id="sectors" class="grid" style="margin-top:14px"></div>
  </div>
+
+ <div class="card" id="fiveBuilder">
+  <span class="pill">Build beyond two sectors</span>
+  <h3>What changes when we open up the economy?</h3>
+  <p>Select a connection to investigate how the five-sector model adds to the relationship between households and firms. For each one, identify what moves, in which direction, and whether it is a leakage or injection.</p>
+  <div class="model-flow-list" id="fiveFlowButtons"></div>
+  <div class="flow-detail" id="fiveFlowDetail" aria-live="polite">Choose a connection to reveal the flow and its role in the model.</div>
+ </div>
  <div class="card">
   <h3>Core flows in the two-sector model</h3>
   <div class="flow real"><b>Real flow →</b> Households supply land, labour, capital and entrepreneurship to firms.</div>
   <div class="flow money"><b>Monetary flow ←</b> Firms pay wages, rent, interest and profit to households (factor incomes).</div>
   <div class="flow real"><b>Real flow ←</b> Firms supply goods and services to households.</div>
   <div class="flow money"><b>Monetary flow →</b> Households make consumer expenditure; this becomes revenue for firms.</div>
+  <div class="flow-controls" aria-label="Diagram display controls">
+   <button type="button" id="showBothFlows" aria-pressed="true">Show both flows</button>
+   <button type="button" id="showRealFlows" aria-pressed="false">Real flows</button>
+   <button type="button" id="showMoneyFlows" aria-pressed="false">Monetary flows</button>
+  </div>
   <div class="diagram-wrap">
    <svg viewBox="0 0 760 390" role="img" aria-labelledby="cfd-title cfd-desc">
     <title id="cfd-title">Two-sector circular flow diagram</title>
@@ -64,20 +114,20 @@ footer{color:var(--muted);font-size:.85rem;text-align:center;padding:22px}.diagr
     <rect class="node node-firm" x="255" y="284" width="250" height="82" rx="14"/>
     <text class="node-title" x="380" y="318" text-anchor="middle">FIRMS</text>
     <text class="node-sub" x="380" y="342" text-anchor="middle">Produce • employ factors</text>
-    <path class="real-line" d="M270 100 C115 130 115 260 270 292" marker-end="url(#cf-real-arrow)"/>
+    <path id="factorReal" class="real-line" d="M270 100 C115 130 115 260 270 292" marker-end="url(#cf-real-arrow)"/>
     <text class="flow-label real-text" x="24" y="174">REAL FLOW</text>
     <text class="guide" x="24" y="195">Factors of production</text>
     <text class="guide" x="24" y="214">land • labour • capital</text>
     <text class="guide" x="24" y="233">• entrepreneurship</text>
-    <path class="money-line" d="M490 292 C645 260 645 130 490 100" marker-end="url(#cf-money-arrow)"/>
+    <path id="incomeMoney" class="money-line" d="M490 292 C645 260 645 130 490 100" marker-end="url(#cf-money-arrow)"/>
     <text class="flow-label money-text" x="560" y="174">MONEY FLOW</text>
     <text class="guide" x="560" y="195">Factor incomes</text>
     <text class="guide" x="560" y="214">wages • rent</text>
     <text class="guide" x="560" y="233">interest • profit</text>
-    <path class="money-line" d="M300 110 C225 145 225 245 300 280" marker-end="url(#cf-money-arrow)"/>
+    <path id="spendingMoney" class="money-line" d="M300 110 C225 145 225 245 300 280" marker-end="url(#cf-money-arrow)"/>
     <text class="flow-label money-text" x="145" y="145">Consumer</text>
     <text class="guide" x="145" y="164">expenditure</text>
-    <path class="real-line" d="M460 280 C535 245 535 145 460 110" marker-end="url(#cf-real-arrow)"/>
+    <path id="goodsReal" class="real-line" d="M460 280 C535 245 535 145 460 110" marker-end="url(#cf-real-arrow)"/>
     <text class="flow-label real-text" x="520" y="266">Goods &amp;</text>
     <text class="guide" x="520" y="285">services</text>
     <text class="guide" x="380" y="386" text-anchor="middle">Real flows move in the opposite direction to monetary flows.</text>
@@ -196,6 +246,16 @@ footer{color:var(--muted);font-size:.85rem;text-align:center;padding:22px}.diagr
   <p>Evaluate this statement. Your response should distinguish transfer payments from government purchases, explain why transfers are not counted directly as government purchases in the expenditure approach to GDP, and explain how transfers may nevertheless influence consumption and national income indirectly.</p>
   <textarea id="exitTicket" placeholder="Your evaluation..."></textarea>
  </div>
+
+ <div class="card" id="midori-reflection">
+  <span class="pill">Return to your opening prediction</span>
+  <h3>Has the circular flow changed your thinking?</h3>
+  <p>Compare your first prediction with what you can now explain. A rise in saving is a leakage from current consumption, but its wider effects depend on what happens to lending, investment, other spending and confidence.</p>
+  <label for="midoriReview">What would you keep, change or qualify in your original explanation?</label>
+  <textarea id="midoriReview" placeholder="At first I thought... Now I would add that..."></textarea>
+  <label for="multiplierPreview">Think ahead: could an initial change in spending lead to a larger change in national income? What would need to happen?</label>
+  <textarea id="multiplierPreview" placeholder="A change might spread through the economy if..."></textarea>
+ </div>
  <div class="card">
   <h3>Self-assessment</h3>
   <div id="checklist">
@@ -212,6 +272,45 @@ footer{color:var(--muted);font-size:.85rem;text-align:center;padding:22px}.diagr
 <footer>DP Economics learning tool • Use the model to develop explanations, not to replace evidence or evaluation.</footer>
 </main>
 <script>
+
+/* Midori opening prediction */
+document.getElementById('saveMidori').addEventListener('click',()=>{
+ const picks=[...document.querySelectorAll('input[name="midori-prediction"]:checked')].map(x=>x.value);
+ const reason=document.getElementById('midoriFirst').value.trim();
+ const f=document.getElementById('midoriFeedback');
+ f.className='feedback show '+(picks.length&&reason?'good':'try');
+ f.textContent=picks.length&&reason?'Your first prediction is recorded on this page. Return to it in the final reflection.':'Select at least one possible outcome and add a short explanation before continuing.';
+});
+
+/* Interactive five-sector model: select a connection to inspect its direction and role. */
+const fiveFlows=[
+ {name:'Saving (S)',from:'Households',to:'Financial institutions',type:'Leakage',kind:'Money / financial flow',desc:'Households place part of their income into savings. This is a leakage from current consumption expenditure. The funds do not disappear: financial institutions connect savers with borrowers.'},
+ {name:'Investment (I)',from:'Firms',to:'Firms / capital-goods producers',type:'Injection',kind:'Monetary expenditure',desc:'Firms spend on capital goods such as machinery and equipment. Investment is an injection because it adds expenditure on domestically produced output.'},
+ {name:'Taxation (T)',from:'Households and firms',to:'Government',type:'Leakage',kind:'Money flow',desc:'Taxes are paid to government. Taxation is a leakage from the circular flow; the overall effect also depends on how tax revenue is used.'},
+ {name:'Government purchases (G)',from:'Government',to:'Firms',type:'Injection',kind:'Monetary expenditure',desc:'Government purchases currently produced goods and services, such as construction or equipment. These purchases are an injection into expenditure.'},
+ {name:'Imports (M)',from:'Domestic buyers',to:'Foreign producers',type:'Leakage',kind:'Expenditure on foreign output',desc:'When domestic households, firms or government buy imports, expenditure goes to foreign producers rather than directly to domestic producers. Imports are a leakage from domestic expenditure.'},
+ {name:'Exports (X)',from:'Foreign buyers',to:'Domestic firms',type:'Injection',kind:'Monetary expenditure',desc:'Foreign buyers spend on goods and services produced domestically. Export expenditure is an injection into the domestic circular flow.'}
+];
+const fiveButtons=document.getElementById('fiveFlowButtons');
+fiveButtons.innerHTML=fiveFlows.map((f,i)=>'<button type="button" class="flow-pick" data-five-flow="'+i+'" aria-pressed="false"><b>'+f.name+'</b><br><span class="muted">'+f.from+' → '+f.to+'</span></button>').join('');
+fiveButtons.addEventListener('click',e=>{
+ const b=e.target.closest('[data-five-flow]');if(!b)return;
+ fiveButtons.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+ const f=fiveFlows[Number(b.dataset.fiveFlow)];
+ document.getElementById('fiveFlowDetail').innerHTML='<b>'+f.name+' • '+f.type+'</b><p><b>Direction:</b> '+f.from+' → '+f.to+'</p><p><b>What moves:</b> '+f.kind+'</p><p>'+f.desc+'</p>';
+});
+
+/* Diagram flow toggles */
+const diagramButtons={both:document.getElementById('showBothFlows'),real:document.getElementById('showRealFlows'),money:document.getElementById('showMoneyFlows')};
+function setDiagramMode(mode){
+ const real=['factorReal','goodsReal'],money=['incomeMoney','spendingMoney'];
+ [...real,...money].forEach(id=>{const el=document.getElementById(id);el.classList.toggle('hidden-flow',mode==='real'?!real.includes(id):mode==='money'?!money.includes(id):false);});
+ Object.entries(diagramButtons).forEach(([k,b])=>b.setAttribute('aria-pressed',String(k===mode)));
+}
+diagramButtons.both.addEventListener('click',()=>setDiagramMode('both'));
+diagramButtons.real.addEventListener('click',()=>setDiagramMode('real'));
+diagramButtons.money.addEventListener('click',()=>setDiagramMode('money'));
+
 const tabs=[...document.querySelectorAll('.tab')];
 tabs.forEach(b=>b.addEventListener('click',()=>{tabs.forEach(x=>x.setAttribute('aria-selected',String(x===b)));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===b.dataset.tab));}));
 const sectorData={two:[['Households','Consume goods and services; supply factors of production.'],['Firms','Use factors of production to produce goods and services.']],five:[['Households','Consume goods and services; supply factors of production; save and pay taxes.'],['Firms','Produce goods and services; invest in capital goods.'],['Government','Collects taxes and purchases currently produced goods and services.'],['Financial institutions','Connect savers and borrowers.'],['Foreign sector','Represents transactions with the rest of the world, including imports and exports.']]};
