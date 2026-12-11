@@ -32,6 +32,20 @@
 @media(max-width:780px){.mission-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.decision-grid{grid-template-columns:1fr}}
 @media(max-width:430px){.mission-grid{grid-template-columns:1fr}}
 
+
+/* Learning evidence and teacher dashboard */
+.evidence-tools{display:flex;gap:9px;align-items:end;flex-wrap:wrap;margin-top:13px}
+.evidence-tools label{font-size:.82rem;font-weight:750;display:grid;gap:4px}
+.evidence-tools input{border:1px solid #c8d3df;border-radius:8px;padding:9px;font:inherit;min-width:190px}
+.dashboard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin:0 0 16px}
+.dashboard[hidden]{display:none}
+.dashboard-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}
+.dashboard-table-wrap{overflow-x:auto}
+.dashboard table{width:100%;border-collapse:collapse;font-size:.84rem;min-width:680px}
+.dashboard th,.dashboard td{padding:9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.dashboard th{background:#f4f7fa}
+@media(max-width:650px){.dashboard-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 </style>
 </head>
 <body>
@@ -79,6 +93,25 @@
  <div class="economist-box"><b>Economist's claim</b><p id="economistClaim" style="margin:5px 0">“An outward shift of the PPC always improves economic well-being.”</p><p class="note" style="margin:0">Your final task: use evidence from your own simulation, identify winners and losers, consider a counterargument and reach a justified conclusion.</p></div>
 </section>
 
+ <div class="evidence-tools no-print">
+  <label>Student name or class code <input id="studentName" maxlength="80" placeholder="Enter name / anonymous code"></label>
+  <button class="primary" id="saveResult">Save my results</button>
+  <button id="toggleDashboard">Teacher dashboard</button>
+  <span class="note" id="resultStatus" aria-live="polite">Results stay in this browser until exported.</span>
+ </div>
+
+<section class="dashboard" id="teacherDashboard" hidden>
+ <div class="mission-head"><div><span class="pill">TEACHER VIEW</span><h2 style="margin:8px 0 3px">Class learning evidence</h2><p class="muted" style="margin:0">Submissions saved on this browser/device. Export the CSV to combine or analyse class results.</p></div>
+ <div class="button-row no-print"><button class="primary" id="exportResults">Export CSV</button><button id="refreshDashboard">Refresh</button><button class="warn" id="clearResults">Clear saved results</button></div></div>
+ <div class="dashboard-stats">
+  <div class="stat"><small>Saved attempts</small><strong id="dashAttempts">0</strong></div>
+  <div class="stat"><small>Unique learners</small><strong id="dashLearners">0</strong></div>
+  <div class="stat"><small>Average missions</small><strong id="dashMissions">0</strong></div>
+  <div class="stat"><small>Average reasoning score</small><strong id="dashScore">0</strong></div>
+ </div>
+ <div class="dashboard-table-wrap"><table><thead><tr><th>Student</th><th>Scenario</th><th>Policy</th><th>Missions</th><th>Reasoning</th><th>Saved</th></tr></thead><tbody id="dashboardRows"><tr><td colspan="6">No saved results yet.</td></tr></tbody></table></div>
+ <p class="note">Privacy: this is a local-only dashboard, not a live class database. Each student’s results remain on the device/browser used. For a shared class record, collect CSV exports from students or use one managed device. Avoid entering sensitive personal information.</p>
+</section>
 <nav class="tabs no-print" aria-label="Activities"><button class="tab active" data-tab="build">1 · Build a PPC</button><button class="tab" data-tab="move">2 · Make a choice</button><button class="tab" data-tab="shift">3 · Change the economy</button><button class="tab" data-tab="explain">4 · Explain it</button></nav>
 
 <section class="panel active" id="build">
@@ -149,7 +182,15 @@
 (()=>{'use strict';
 const $=id=>document.getElementById(id),key='ppc-sandbox-v2';
 let economy={food:100,machines:100,shape:2},old=null,production=50,inside=0,shift={food:100,machines:100},dragging=false;
-let completed=new Set(), activeScenario='ageing', pendingPolicy=null, reasoningScore=0;
+let completed=new Set(), activeScenario='ageing', pendingPolicy=null, reasoningScore=0, committedPolicy='', startedAt=Date.now(), lastEvent='';
+const resultsKey='ppc-sandbox-results-v1';
+function readResults(){try{return JSON.parse(localStorage.getItem(resultsKey)||'[]')}catch(e){return []}}
+function safeText(v){return String(v??'').replace(/[&<>\"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[c]))}
+function currentResult(){const answers={};document.querySelectorAll('textarea').forEach(e=>answers[e.id]=e.value);return {student:$('studentName').value.trim()||'Anonymous',scenario:activeScenario,policy:committedPolicy||pendingPolicy||'Not selected',prediction:$('prediction').value||'Not recorded',missions:[...completed].sort((a,b)=>a-b).join(';'),missionCount:completed.size,reasoningScore,foodCapacity:economy.food,machineCapacity:economy.machines,productionFood:Math.round(production/100*economy.food),insidePercent:inside,lastEvent,answers,elapsedSeconds:Math.max(0,Math.round((Date.now()-startedAt)/1000)),savedAt:new Date().toISOString()}}
+function saveResult(){const item=currentResult();if(!item.student||item.student==='Anonymous'){$('resultStatus').textContent='Enter a student name or anonymous class code first.';return}const all=readResults();all.push(item);try{localStorage.setItem(resultsKey,JSON.stringify(all));$('resultStatus').textContent='Results saved on this device.';renderDashboard()}catch(e){$('resultStatus').textContent='Could not save results. Export or print this attempt instead.'}}
+function renderDashboard(){const all=readResults();const learners=new Set(all.map(x=>x.student));$('dashAttempts').textContent=all.length;$('dashLearners').textContent=learners.size;$('dashMissions').textContent=all.length?(all.reduce((a,x)=>a+(+x.missionCount||0),0)/all.length).toFixed(1):'0';$('dashScore').textContent=all.length?(all.reduce((a,x)=>a+(+x.reasoningScore||0),0)/all.length).toFixed(1):'0';$('dashboardRows').innerHTML=all.length?all.slice().reverse().map(x=>'<tr><td>'+safeText(x.student)+'</td><td>'+safeText(x.scenario)+'</td><td>'+safeText(x.policy)+'</td><td>'+safeText(x.missionCount)+'/6</td><td>'+safeText(x.reasoningScore)+'</td><td>'+safeText(new Date(x.savedAt).toLocaleString())+'</td></tr>').join(''):'<tr><td colspan="6">No saved results yet.</td></tr>'}
+function exportCSV(){const all=readResults();if(!all.length){$('resultStatus').textContent='There are no saved attempts to export yet.';return}const cols=['student','scenario','policy','prediction','missions','missionCount','reasoningScore','foodCapacity','machineCapacity','productionFood','insidePercent','lastEvent','elapsedSeconds','savedAt','buildAnswer','shiftAnswer','exit1','exit2','exit3','exit4'];const cell=v=>'"'+String(v??'').replace(/"/g,'""').replace(/\\r?\\n/g,' ')+'"';const rows=[cols.join(','),...all.map(x=>cols.map(k=>cell(x.answers?.[k]??x[k])).join(','))];const blob=new Blob(['\\ufeff'+rows.join('\\r\\n')],{type:'text/csv;charset=utf-8;'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='ppc-learning-evidence-'+new Date().toISOString().slice(0,10)+'.csv';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);}
+
 const scenarioText={
  ageing:'Japan\'s workforce is shrinking. The government must decide how to use limited investment funds.',
  technology:'A new technology raises productivity in manufacturing, but agriculture risks falling behind.',
@@ -190,7 +231,7 @@ function resetScenarioState(){
  update();
 }
 function commitPolicy(policy){
- pendingPolicy=policy;
+ pendingPolicy=policy;committedPolicy=policy;lastEvent='Investment: '+policy;
  let predicted=$('prediction').value;
  if(!predicted){$('decisionOutcome').className='outcome show';$('decisionOutcome').textContent='Make a prediction first. Think about which productive capacity the investment is likely to change.';return}
  let actual='none', f=100,m=100,explain='';
@@ -224,14 +265,14 @@ $('production').oninput=()=>{production=+$('production').value;drawMove();markMi
 $('tryEfficient').onclick=()=>{inside=0;$('insideRatio').value=0;drawMove();$('moveFeedback').textContent='You are on the frontier: resources are fully and efficiently used.';save()};
 $('tryInside').onclick=()=>{inside=25;$('insideRatio').value=25;drawMove();$('moveFeedback').textContent='Inside the frontier: resources are unemployed or inefficiently used.';save()};
 $('tryOutside').onclick=()=>{$('moveFeedback').textContent='A point beyond the frontier is currently unattainable. The economy needs more resources or better technology.'};
-document.querySelectorAll('[data-shift]').forEach(b=>b.onclick=()=>{let t=b.dataset.shift;shift={food:economy.food,machines:economy.machines};if(t==='both'){shift.food*=1.2;shift.machines*=1.2;markMission(4,10);$('shiftInsight').textContent='Outward shift: technology improves productivity in both industries, increasing maximum potential output of both goods.'}if(t==='food'){shift.food*=1.25;markMission(4,10);$('shiftInsight').textContent='Outward shift biased towards Food: technology raises the maximum output of Food, while Machines capacity is unchanged.'}if(t==='disaster'){shift.food*=.8;shift.machines*=.8;markMission(5,10);$('shiftInsight').textContent='Inward shift: the disaster destroys productive resources, reducing the economy’s potential output.'}if(t==='resources'){shift.food*=1.15;markMission(4,10);shift.machines*=1.15;$('shiftInsight').textContent='Outward shift: more productive resources increase the economy’s capacity to produce both goods.'}drawShift();save()});
+document.querySelectorAll('[data-shift]').forEach(b=>b.onclick=()=>{let t=b.dataset.shift;lastEvent='PPC change: '+t;shift={food:economy.food,machines:economy.machines};if(t==='both'){shift.food*=1.2;shift.machines*=1.2;markMission(4,10);$('shiftInsight').textContent='Outward shift: technology improves productivity in both industries, increasing maximum potential output of both goods.'}if(t==='food'){shift.food*=1.25;markMission(4,10);$('shiftInsight').textContent='Outward shift biased towards Food: technology raises the maximum output of Food, while Machines capacity is unchanged.'}if(t==='disaster'){shift.food*=.8;shift.machines*=.8;markMission(5,10);$('shiftInsight').textContent='Inward shift: the disaster destroys productive resources, reducing the economy’s potential output.'}if(t==='resources'){shift.food*=1.15;markMission(4,10);shift.machines*=1.15;$('shiftInsight').textContent='Outward shift: more productive resources increase the economy’s capacity to produce both goods.'}drawShift();save()});
 $('shiftReset').onclick=()=>{shift={food:economy.food,machines:economy.machines};$('shiftInsight').textContent='Back to the original production frontier.';drawShift();save()};
 $('buildDone').onclick=()=>{markMission(1);$('buildFeedback').textContent='Great. You designed a PPC. Next, move production along it and identify the opportunity cost.';document.querySelector('[data-tab="move"]').click()};
 $('finish').onclick=()=>{let count=['exit1','exit2','exit3','exit4'].filter(id=>$(id).value.trim().length>25).length;$('finishFeedback').textContent='You have developed '+count+' of 4 reflections. Strengthen any answer that needs more explanation or a specific example.';
 if(count===4){markMission(6,20);$('finishFeedback').textContent+=' Mission 6 complete: you have supported an evaluation with written reasoning.'}save()};
 
 document.querySelectorAll('textarea').forEach(e=>e.addEventListener('input',save));
-$('scenario').onchange=resetScenarioState;
+$('scenario').onchange=()=>{committedPolicy='';lastEvent='';startedAt=Date.now();resetScenarioState()};
 document.querySelectorAll('[data-policy]').forEach(b=>b.onclick=()=>{
  pendingPolicy=b.dataset.policy;document.querySelectorAll('[data-policy]').forEach(x=>x.classList.toggle('primary',x===b));
  $('decisionOutcome').className='outcome show';$('decisionOutcome').textContent='Investment selected. Check your prediction, then commit the decision to reveal its effect on the PPC.';
@@ -244,11 +285,16 @@ $('surpriseEvent').onclick=()=>{
   {f:1.04,m:1.2,t:'A new industrial process improves manufacturing productivity. The PPC expands mainly towards Machines.'},
   {f:1.1,m:1.1,t:'A successful vocational training programme improves worker productivity across both sectors. The PPC expands.'}
  ];
- let e=events[Math.floor(Math.random()*events.length)];shift={food:economy.food*e.f,machines:economy.machines*e.m};drawShift();$('shiftInsight').textContent=e.t;$('decisionOutcome').className='outcome show';$('decisionOutcome').textContent=e.t+' Predict who benefits and what the opportunity cost of recovery might be.';save();
+ let e=events[Math.floor(Math.random()*events.length)];lastEvent=e.t;shift={food:economy.food*e.f,machines:economy.machines*e.m};drawShift();$('shiftInsight').textContent=e.t;$('decisionOutcome').className='outcome show';$('decisionOutcome').textContent=e.t+' Predict who benefits and what the opportunity cost of recovery might be.';save();
 };
-$('resetScenario').onclick=resetScenarioState;
+$('resetScenario').onclick=()=>{committedPolicy='';lastEvent='';startedAt=Date.now();resetScenarioState()};
 document.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>selectTab(b.dataset.goto));
 $('print').onclick=$('print2').onclick=()=>window.print();
+$('saveResult').onclick=saveResult;
+$('toggleDashboard').onclick=()=>{$('teacherDashboard').hidden=!$('teacherDashboard').hidden;if(!$('teacherDashboard').hidden)renderDashboard()};
+$('refreshDashboard').onclick=renderDashboard;
+$('exportResults').onclick=exportCSV;
+$('clearResults').onclick=()=>{if(confirm('Delete all saved result submissions from this browser?')){localStorage.removeItem(resultsKey);renderDashboard()}};
 $('reset').onclick=()=>{if(!confirm('Reset the sandbox and clear saved responses?'))return;localStorage.removeItem(key);economy={food:100,machines:100,shape:2};shift={food:100,machines:100};production=50;inside=0;document.querySelectorAll('textarea').forEach(e=>e.value='');$('maxFood').value=100;$('maxMachines').value=100;$('shape').value=2;$('production').value=50;$('insideRatio').value=0;$('shiftInsight').textContent='Choose a change to see whether productive capacity increases or decreases.';update()};
 restore();$('scenario').value=activeScenario;$('scenarioBrief').textContent=scenarioText[activeScenario];renderMissions();update();
 })();
