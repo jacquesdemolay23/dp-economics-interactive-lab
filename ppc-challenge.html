@@ -184,7 +184,7 @@ function resetScenarioState(){
  activeScenario=$('scenario').value;pendingPolicy=null;
  economy={food:100,machines:100,shape:2};shift={food:100,machines:100};production=50;inside=0;
  $('maxFood').value=100;$('maxMachines').value=100;$('shape').value=2;$('production').value=50;$('insideRatio').value=0;
- $('decisionOutcome').classList.remove('show');$('decisionOutcome').textContent='';
+ $('decisionOutcome').classList.remove('show');$('decisionOutcome').textContent='';document.querySelectorAll('[data-policy]').forEach(x=>x.classList.remove('primary'));
  $('scenarioBrief').textContent=scenarioText[activeScenario];
  $('economistClaim').textContent=claims[Math.floor(Math.random()*claims.length)];
  update();
@@ -214,7 +214,7 @@ function commitPolicy(policy){
  $('decisionOutcome').innerHTML='<b>'+(match?'Your prediction was accurate.':'Compare your prediction with the model.')+'</b> '+explain+'<br><br><b>Think:</b> What was the opportunity cost of this investment? Who might benefit, and who might lose?';
  $('shiftInsight').textContent=explain;
  $('economistClaim').textContent=claims[Math.floor(Math.random()*claims.length)];
- markMission(4,0);renderMissions();save();
+ renderMissions();save();
 }
 function save(){let d={economy,production,inside,shift,answers:{},completed:[...completed],activeScenario,reasoningScore};document.querySelectorAll('textarea').forEach(e=>d.answers[e.id]=e.value);try{localStorage.setItem(key,JSON.stringify(d));$('saveNote').textContent='Saved automatically · '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}catch(e){$('saveNote').textContent='Autosave unavailable; print your work.'}}
 function restore(){try{let d=JSON.parse(localStorage.getItem(key)||'null');if(!d)return;economy=d.economy||economy;production=d.production??production;inside=d.inside??inside;shift=d.shift||shift;completed=new Set(d.completed||[]);activeScenario=d.activeScenario||'ageing';reasoningScore=d.reasoningScore||0;Object.entries(d.answers||{}).forEach(([id,v])=>{if($(id))$(id).value=v});$('maxFood').value=economy.food;$('maxMachines').value=economy.machines;$('shape').value=economy.shape;$('production').value=production;$('insideRatio').value=inside}catch(e){}}
@@ -232,8 +232,11 @@ if(count===4){markMission(6,20);$('finishFeedback').textContent+=' Mission 6 com
 
 document.querySelectorAll('textarea').forEach(e=>e.addEventListener('input',save));
 $('scenario').onchange=resetScenarioState;
-document.querySelectorAll('[data-policy]').forEach(b=>b.onclick=()=>commitPolicy(b.dataset.policy));
-$('applyDecision').onclick=()=>{if(pendingPolicy)commitPolicy(pendingPolicy);else $('decisionOutcome').className='outcome show';};
+document.querySelectorAll('[data-policy]').forEach(b=>b.onclick=()=>{
+ pendingPolicy=b.dataset.policy;document.querySelectorAll('[data-policy]').forEach(x=>x.classList.toggle('primary',x===b));
+ $('decisionOutcome').className='outcome show';$('decisionOutcome').textContent='Investment selected. Check your prediction, then commit the decision to reveal its effect on the PPC.';
+});
+$('applyDecision').onclick=()=>{if(pendingPolicy)commitPolicy(pendingPolicy);else {$('decisionOutcome').className='outcome show';$('decisionOutcome').textContent='Choose an investment policy first.'}};
 $('surpriseEvent').onclick=()=>{
  let events=[
   {f:.82,m:.92,t:'A major earthquake damages factories and transport links. Productive capacity contracts in both industries.'},
