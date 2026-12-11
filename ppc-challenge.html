@@ -8,12 +8,77 @@
 :root{--ink:#172b4d;--muted:#61718a;--line:#dce4ed;--paper:#fff;--bg:#f3f6fa;--blue:#2563a6;--teal:#138477;--orange:#d97706;--red:#bd4b4b}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}header{background:#17365d;color:white;padding:28px max(20px,calc((100% - 1120px)/2))}header .tag{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:#bfd4e9;font-weight:800}h1{font-size:clamp(2rem,5vw,3rem);line-height:1.05;margin:8px 0}header p{color:#e0eaf4;margin:8px 0 0;max-width:720px}.wrap{max-width:1120px;margin:auto;padding:18px 18px 48px}.intro{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:14px}.progress{font-size:.85rem;color:var(--muted)}.tabs{display:flex;gap:8px;flex-wrap:wrap}.tab{border:1px solid var(--line);background:white;border-radius:999px;padding:8px 13px;font:inherit;font-weight:700;color:var(--ink);cursor:pointer}.tab.active{background:var(--ink);color:white;border-color:var(--ink)}.panel{display:none}.panel.active{display:block}.layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(270px,.8fr);gap:16px;align-items:start}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 5px 20px #17365d0b;margin-bottom:15px}.card h2{font-size:1.25rem;margin:0 0 5px}.card h3{font-size:1rem;margin:17px 0 7px}.muted{color:var(--muted);font-size:.9rem}.graph{width:100%;height:auto;display:block;background:#fbfdff;border:1px solid var(--line);border-radius:12px;touch-action:none}.legend{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:.82rem;margin-top:8px}.key{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px}.controls{display:grid;gap:12px}.control{background:#f6f8fb;border:1px solid var(--line);border-radius:12px;padding:12px}.control label{display:flex;justify-content:space-between;gap:8px;font-weight:700;font-size:.9rem}.control output{font-variant-numeric:tabular-nums;color:var(--blue)}input[type=range]{width:100%;accent-color:var(--blue);margin:10px 0 2px}button{border:1px solid var(--line);background:white;border-radius:9px;padding:9px 12px;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}button:hover{border-color:var(--blue);background:#f3f8fd}button.primary{background:var(--blue);color:white;border-color:var(--blue)}button.teal{background:var(--teal);color:white;border-color:var(--teal)}button.warn{color:var(--red)}.button-row{display:flex;gap:8px;flex-wrap:wrap}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.stat{background:#edf4fa;border-radius:10px;padding:10px}.stat small{display:block;color:var(--muted);font-size:.76rem}.stat strong{font-size:1.2rem;font-variant-numeric:tabular-nums}.callout{background:#eef7f5;border-left:4px solid var(--teal);border-radius:0 10px 10px 0;padding:12px;margin-top:10px}.feedback{font-weight:750;min-height:25px;margin-top:8px}.challenge{border:1px solid var(--line);border-radius:12px;padding:13px;margin:10px 0}.challenge strong{display:block;margin-bottom:5px}.challenge button{margin:5px 5px 0 0}.answer{width:100%;min-height:74px;border:1px solid #c8d3df;border-radius:9px;padding:10px;font:inherit;margin-top:7px}.answer:focus{outline:3px solid #c8e1f7}.pill{display:inline-block;padding:3px 8px;border-radius:999px;background:#eaf1f8;color:var(--blue);font-size:.78rem;font-weight:800}.shift-list{display:grid;gap:8px}.shift-item{border:1px solid var(--line);border-radius:10px;padding:10px}.shift-item p{margin:3px 0;color:var(--muted);font-size:.85rem}.note{font-size:.82rem;color:var(--muted)}.footer{color:var(--muted);font-size:.82rem;text-align:center;padding:15px}.hidden{display:none!important}@media(max-width:780px){.layout{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}}@media(max-width:430px){.wrap{padding:12px}.card{padding:14px}.stats{grid-template-columns:1fr 1fr}.intro{align-items:flex-start}}
 @media print{body{background:white}header{padding:18px;background:white;color:#111}header p,.tag{color:#333}.wrap{padding:0}.tabs,.button-row button,.no-print{display:none!important}.panel{display:block!important}.card{box-shadow:none;break-inside:avoid}.layout{grid-template-columns:1fr 1fr}}
+
+/* Mission simulator layer */
+.mission-hub{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin:0 0 16px;box-shadow:0 5px 20px #17365d0b}
+.mission-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.mission-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:13px}
+.mission-tile{border:1px solid var(--line);border-radius:11px;padding:11px;background:#fbfdff}
+.mission-tile.done{border-color:#8bc8b7;background:#f0faf6}
+.mission-tile b{display:block;font-size:.9rem}.mission-tile p{font-size:.8rem;color:var(--muted);margin:4px 0 8px}
+.mission-tile button{font-size:.82rem;padding:6px 9px}
+.mission-bar{height:8px;background:#e8eef4;border-radius:99px;overflow:hidden;margin-top:9px}
+.mission-bar span{display:block;height:100%;width:0;background:var(--teal);transition:width .25s}
+.decision-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:10px}
+.decision{border:1px solid var(--line);border-radius:11px;padding:11px;background:#fbfdff}
+.decision b{display:block}.decision p{font-size:.82rem;color:var(--muted);margin:4px 0 8px}
+.decision button{width:100%;font-size:.82rem}
+.prediction{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.prediction select,.scenario-select{border:1px solid #c8d3df;border-radius:8px;padding:9px;font:inherit;background:white;color:var(--ink)}
+.outcome{margin-top:12px;padding:13px;border-radius:11px;background:#eef7f5;border-left:4px solid var(--teal);display:none}
+.outcome.show{display:block}
+.economist-box{background:#f5f2fb;border-left:4px solid #8064ad;border-radius:0 10px 10px 0;padding:13px;margin:12px 0}
+.scoreline{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:.86rem;margin-top:8px}
+@media(max-width:780px){.mission-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.decision-grid{grid-template-columns:1fr}}
+@media(max-width:430px){.mission-grid{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
 <header><div class="tag">DP Economics · Build · Test · Explain</div><h1>The PPC Sandbox</h1><p>Don't just study the production possibility curve. Build one, move around it, change the economy and see what happens.</p></header>
 <main class="wrap">
 <div class="intro"><div><strong>Your mission:</strong> Make choices with limited resources.<div class="progress" id="saveNote">Your work saves on this device.</div></div><div class="button-row no-print"><button id="print">Print / Save PDF</button><button class="warn" id="reset">Reset sandbox</button></div></div>
+
+<section class="mission-hub" aria-labelledby="missionTitle">
+ <div class="mission-head">
+  <div><span class="pill">SIMULATION MODE</span><h2 id="missionTitle" style="margin:8px 0 3px">Run an economy. Make the choices.</h2>
+   <p class="muted" style="margin:0">Choose a scenario, make a prediction, invest scarce resources and test the consequences on your PPC.</p>
+  </div>
+  <div style="min-width:190px"><strong id="missionCount">0 / 6 missions complete</strong><div class="mission-bar"><span id="missionProgress"></span></div><div class="note" id="missionScore">Your reasoning score: 0</div></div>
+ </div>
+ <div class="control" style="margin-top:13px">
+  <label for="scenario">Choose your economy</label>
+  <select id="scenario" class="scenario-select">
+   <option value="ageing">A · Ageing Japan — a shrinking workforce</option>
+   <option value="technology">B · Technology boom — uneven productivity</option>
+   <option value="drought">C · Resource crisis — a severe drought</option>
+  </select>
+  <p class="note" id="scenarioBrief" style="margin:7px 0 0">Japan's workforce is shrinking. The government must decide how to use limited investment funds.</p>
+ </div>
+ <h3 style="margin-top:15px">The ¥100 billion investment decision</h3>
+ <p class="muted">Predict the likely effect before choosing. Each policy has a different opportunity cost and time horizon.</p>
+ <div class="prediction"><b>Your prediction:</b>
+  <select id="prediction"><option value="">Choose an expected outcome…</option><option value="both">The PPC expands in both dimensions</option><option value="food">The PPC expands mainly in Food</option><option value="machines">The PPC expands mainly in Machines</option><option value="none">No immediate change in productive capacity</option><option value="inward">The PPC contracts</option></select>
+  <button class="primary" id="applyDecision">Commit investment</button>
+ </div>
+ <div class="decision-grid">
+  <div class="decision"><b>Invest in automation</b><p>Raise industrial productivity and reduce reliance on labour.</p><button data-policy="automation">Invest ¥100bn</button></div>
+  <div class="decision"><b>Invest in education</b><p>Build human capital and improve future productivity across industries.</p><button data-policy="education">Invest ¥100bn</button></div>
+  <div class="decision"><b>Invest in agriculture</b><p>Improve farming methods, equipment and food security.</p><button data-policy="agriculture">Invest ¥100bn</button></div>
+ </div>
+ <div class="outcome" id="decisionOutcome" aria-live="polite"></div>
+ <div class="button-row" style="margin-top:11px"><button id="surpriseEvent">Surprise event: test your economy</button><button id="resetScenario">Reset this scenario</button></div>
+ <div class="mission-grid" id="missionGrid">
+  <div class="mission-tile" data-mission="1"><b>1 · Find the frontier</b><p>Identify efficient, inefficient and unattainable combinations.</p><button data-goto="build">Start mission</button></div>
+  <div class="mission-tile" data-mission="2"><b>2 · The difficult choice</b><p>Move along the PPC and measure opportunity cost.</p><button data-goto="move">Start mission</button></div>
+  <div class="mission-tile" data-mission="3"><b>3 · Hidden potential</b><p>Show how unemployment creates a point inside the PPC.</p><button data-goto="move">Start mission</button></div>
+  <div class="mission-tile" data-mission="4"><b>4 · Productivity boost</b><p>Model a technological improvement and compare frontiers.</p><button data-goto="shift">Start mission</button></div>
+  <div class="mission-tile" data-mission="5"><b>5 · Disaster strikes</b><p>Model a loss of productive resources.</p><button data-goto="shift">Start mission</button></div>
+  <div class="mission-tile" data-mission="6"><b>6 · Economist's dilemma</b><p>Evaluate whether growth always improves well-being.</p><button data-goto="explain">Start mission</button></div>
+ </div>
+ <div class="economist-box"><b>Economist's claim</b><p id="economistClaim" style="margin:5px 0">“An outward shift of the PPC always improves economic well-being.”</p><p class="note" style="margin:0">Your final task: use evidence from your own simulation, identify winners and losers, consider a counterargument and reach a justified conclusion.</p></div>
+</section>
+
 <nav class="tabs no-print" aria-label="Activities"><button class="tab active" data-tab="build">1 · Build a PPC</button><button class="tab" data-tab="move">2 · Make a choice</button><button class="tab" data-tab="shift">3 · Change the economy</button><button class="tab" data-tab="explain">4 · Explain it</button></nav>
 
 <section class="panel active" id="build">
@@ -84,6 +149,18 @@
 (()=>{'use strict';
 const $=id=>document.getElementById(id),key='ppc-sandbox-v2';
 let economy={food:100,machines:100,shape:2},old=null,production=50,inside=0,shift={food:100,machines:100},dragging=false;
+let completed=new Set(), activeScenario='ageing', pendingPolicy=null, reasoningScore=0;
+const scenarioText={
+ ageing:'Japan\'s workforce is shrinking. The government must decide how to use limited investment funds.',
+ technology:'A new technology raises productivity in manufacturing, but agriculture risks falling behind.',
+ drought:'A prolonged drought reduces water availability and threatens the economy\'s agricultural resources.'
+};
+const claims=[
+ '“An outward shift of the PPC always improves economic well-being.”',
+ '“Investing in one industry cannot affect the productive capacity of another.”',
+ '“A point inside the PPC is always caused by unemployment.”',
+ '“Economic growth has no opportunity cost.”'
+];
 const NS='http://www.w3.org/2000/svg',P={l:70,t:28,w:535,h:345};
 const sx=x=>P.l+x/180*P.w,sy=y=>P.t+(180-y)/180*P.h;
 function node(tag,attrs,parent){let n=document.createElementNS(NS,tag);Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,v));parent.appendChild(n);return n}
@@ -94,22 +171,83 @@ function drawBuild(){axes('grid');$('frontier').replaceChildren();$('labels').re
 function drawMove(){axes('moveGrid');$('moveCurve').replaceChildren();$('movePoint').replaceChildren();$('moveLabels').replaceChildren();node('path',{d:pathFor(economy.food,economy.machines,economy.shape),fill:'none',stroke:'#2563a6','stroke-width':5,'stroke-linecap':'round'},$('moveCurve'));let x=production/100*economy.food,y=curve(x,economy.food,economy.machines,economy.shape)*(1-inside/100);let c=node('circle',{cx:sx(x),cy:sy(y),r:10,fill:'#138477',stroke:'#fff','stroke-width':3,cursor:'grab',tabindex:0},$('movePoint'));c.addEventListener('pointerdown',e=>{dragging=true;$('moveGraph').setPointerCapture(e.pointerId)});node('text',{x:sx(x)+14,y:sy(y)-13,'font-size':13,'font-weight':800,fill:'#12685f'},$('moveLabels')).textContent='You';let start=curve(economy.food*.5,economy.food,economy.machines,economy.shape);$('foodNow').textContent=Math.round(x);$('machineNow').textContent=Math.round(y);$('productionVal').textContent=Math.round(x);$('insideVal').textContent=inside+'%';$('costNow').textContent=Math.round(start-y);$('production').max=100;let msg=inside?'This point is inside the PPC. Some resources are unemployed or being used inefficiently.': 'This point is on the PPC. The economy is productively efficient.';$('moveInsight').textContent=msg+' At this combination, producing more Food means sacrificing Machines.'}
 $('moveGraph').addEventListener('pointermove',e=>{if(!dragging)return;let pt=$('moveGraph').createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;let p=pt.matrixTransform($('moveGraph').getScreenCTM().inverse());let rawX=(p.x-P.l)/P.w*180;production=Math.round(Math.max(0,Math.min(100,rawX/economy.food*100)));let frontierY=curve(production/100*economy.food,economy.food,economy.machines,economy.shape);let actualY=180-(p.y-P.t)/P.h*180;inside=Math.round(Math.max(0,Math.min(50,(frontierY-actualY)/Math.max(1,frontierY)*100)));$('production').value=production;$('insideRatio').value=inside;drawMove()});$('moveGraph').addEventListener('pointerup',()=>dragging=false);$('moveGraph').addEventListener('pointercancel',()=>dragging=false);
 function drawShift(){axes('shiftGrid');$('shiftOriginal').replaceChildren();$('shiftNew').replaceChildren();$('shiftText').replaceChildren();node('path',{d:pathFor(economy.food,economy.machines,economy.shape),fill:'none',stroke:'#9aa8b8','stroke-width':4,'stroke-dasharray':'9 7'},$('shiftOriginal'));node('path',{d:pathFor(shift.food,shift.machines,economy.shape),fill:'none',stroke:'#138477','stroke-width':5},$('shiftNew'));node('text',{x:90,y:48,'font-size':12,fill:'#78889b'},$('shiftText')).textContent='Original PPC';node('text',{x:90,y:67,'font-size':12,'font-weight':800,fill:'#138477'},$('shiftText')).textContent='New PPC'}
-function update(){drawBuild();drawMove();drawShift();save()}
-function save(){let d={economy,production,inside,shift,answers:{}};document.querySelectorAll('textarea').forEach(e=>d.answers[e.id]=e.value);try{localStorage.setItem(key,JSON.stringify(d));$('saveNote').textContent='Saved automatically · '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}catch(e){$('saveNote').textContent='Autosave unavailable; print your work.'}}
-function restore(){try{let d=JSON.parse(localStorage.getItem(key)||'null');if(!d)return;economy=d.economy||economy;production=d.production??production;inside=d.inside??inside;shift=d.shift||shift;Object.entries(d.answers||{}).forEach(([id,v])=>{if($(id))$(id).value=v});$('maxFood').value=economy.food;$('maxMachines').value=economy.machines;$('shape').value=economy.shape;$('production').value=production;$('insideRatio').value=inside}catch(e){}}
+function update(){drawBuild();drawMove();drawShift();renderMissions();save()}
+function markMission(n,points=10){completed.add(n);reasoningScore+=points;renderMissions();save()}
+function renderMissions(){
+ $('missionCount').textContent=completed.size+' / 6 missions complete';
+ $('missionProgress').style.width=(completed.size/6*100)+'%';
+ $('missionScore').textContent='Your reasoning score: '+reasoningScore;
+ document.querySelectorAll('.mission-tile').forEach(el=>{let done=completed.has(+el.dataset.mission);el.classList.toggle('done',done);let b=el.querySelector('button');b.textContent=done?'Completed ✓':'Start mission'});
+}
+function selectTab(id){document.querySelector('[data-tab="'+id+'"]').click()}
+function resetScenarioState(){
+ activeScenario=$('scenario').value;pendingPolicy=null;
+ economy={food:100,machines:100,shape:2};shift={food:100,machines:100};production=50;inside=0;
+ $('maxFood').value=100;$('maxMachines').value=100;$('shape').value=2;$('production').value=50;$('insideRatio').value=0;
+ $('decisionOutcome').classList.remove('show');$('decisionOutcome').textContent='';
+ $('scenarioBrief').textContent=scenarioText[activeScenario];
+ $('economistClaim').textContent=claims[Math.floor(Math.random()*claims.length)];
+ update();
+}
+function commitPolicy(policy){
+ pendingPolicy=policy;
+ let predicted=$('prediction').value;
+ if(!predicted){$('decisionOutcome').className='outcome show';$('decisionOutcome').textContent='Make a prediction first. Think about which productive capacity the investment is likely to change.';return}
+ let actual='none', f=100,m=100,explain='';
+ if(activeScenario==='ageing'){
+  if(policy==='automation'){actual='machines';f=100;m=125;explain='Automation raises manufacturing productivity. The PPC expands mainly towards Machines; workers may be displaced or need retraining.'}
+  if(policy==='education'){actual='both';f=115;m=115;explain='Education builds human capital. In the long run, workers may become more productive across both industries. The effect takes time.'}
+  if(policy==='agriculture'){actual='food';f=125;m=100;explain='Agricultural investment improves food output, but does less to address labour shortages in manufacturing.'}
+ } else if(activeScenario==='technology'){
+  if(policy==='automation'){actual='machines';f=100;m=130;explain='Automation complements the new manufacturing technology, further increasing industrial productive capacity.'}
+  if(policy==='education'){actual='both';f=110;m=115;explain='Education helps workers adapt and spread new knowledge, potentially improving productivity across both sectors.'}
+  if(policy==='agriculture'){actual='food';f=125;m=100;explain='Investment in agricultural technology narrows the productivity gap and raises food capacity.'}
+ } else {
+  if(policy==='automation'){actual='none';f=100;m=100;explain='Automation may support production, but it does not restore lost rainfall or water resources. The immediate resource constraint remains.'}
+  if(policy==='education'){actual='none';f=100;m=100;explain='Education may improve long-run adaptation, but it cannot immediately replace the water and harvest lost in the drought.'}
+  if(policy==='agriculture'){actual='food';f=115;m=100;explain='Water-efficient irrigation and drought-resistant crops can partly restore food capacity, although the recovery is limited.'}
+ }
+ shift={food:f,machines:m};drawShift();
+ let match=predicted===actual;
+ reasoningScore+=match?15:5;
+ $('decisionOutcome').className='outcome show';
+ $('decisionOutcome').innerHTML='<b>'+(match?'Your prediction was accurate.':'Compare your prediction with the model.')+'</b> '+explain+'<br><br><b>Think:</b> What was the opportunity cost of this investment? Who might benefit, and who might lose?';
+ $('shiftInsight').textContent=explain;
+ $('economistClaim').textContent=claims[Math.floor(Math.random()*claims.length)];
+ markMission(4,0);renderMissions();save();
+}
+function save(){let d={economy,production,inside,shift,answers:{},completed:[...completed],activeScenario,reasoningScore};document.querySelectorAll('textarea').forEach(e=>d.answers[e.id]=e.value);try{localStorage.setItem(key,JSON.stringify(d));$('saveNote').textContent='Saved automatically · '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}catch(e){$('saveNote').textContent='Autosave unavailable; print your work.'}}
+function restore(){try{let d=JSON.parse(localStorage.getItem(key)||'null');if(!d)return;economy=d.economy||economy;production=d.production??production;inside=d.inside??inside;shift=d.shift||shift;completed=new Set(d.completed||[]);activeScenario=d.activeScenario||'ageing';reasoningScore=d.reasoningScore||0;Object.entries(d.answers||{}).forEach(([id,v])=>{if($(id))$(id).value=v});$('maxFood').value=economy.food;$('maxMachines').value=economy.machines;$('shape').value=economy.shape;$('production').value=production;$('insideRatio').value=inside}catch(e){}}
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab));});
 ['maxFood','maxMachines','shape'].forEach(id=>$(id).addEventListener('input',()=>{economy.food=+$('maxFood').value;economy.machines=+$('maxMachines').value;economy.shape=+$('shape').value;shift={food:economy.food,machines:economy.machines};production=Math.min(production,100);update()}));
-$('production').oninput=()=>{production=+$('production').value;drawMove();save()};$('insideRatio').oninput=()=>{inside=+$('insideRatio').value;drawMove();save()};
+$('production').oninput=()=>{production=+$('production').value;drawMove();markMission(2,0);save()};$('insideRatio').oninput=()=>{inside=+$('insideRatio').value;drawMove();if(inside>0)markMission(3,0);save()};
 $('tryEfficient').onclick=()=>{inside=0;$('insideRatio').value=0;drawMove();$('moveFeedback').textContent='You are on the frontier: resources are fully and efficiently used.';save()};
 $('tryInside').onclick=()=>{inside=25;$('insideRatio').value=25;drawMove();$('moveFeedback').textContent='Inside the frontier: resources are unemployed or inefficiently used.';save()};
 $('tryOutside').onclick=()=>{$('moveFeedback').textContent='A point beyond the frontier is currently unattainable. The economy needs more resources or better technology.'};
-document.querySelectorAll('[data-shift]').forEach(b=>b.onclick=()=>{let t=b.dataset.shift;shift={food:economy.food,machines:economy.machines};if(t==='both'){shift.food*=1.2;shift.machines*=1.2;$('shiftInsight').textContent='Outward shift: technology improves productivity in both industries, increasing maximum potential output of both goods.'}if(t==='food'){shift.food*=1.25;$('shiftInsight').textContent='Outward shift biased towards Food: technology raises the maximum output of Food, while Machines capacity is unchanged.'}if(t==='disaster'){shift.food*=.8;shift.machines*=.8;$('shiftInsight').textContent='Inward shift: the disaster destroys productive resources, reducing the economy’s potential output.'}if(t==='resources'){shift.food*=1.15;shift.machines*=1.15;$('shiftInsight').textContent='Outward shift: more productive resources increase the economy’s capacity to produce both goods.'}drawShift();save()});
+document.querySelectorAll('[data-shift]').forEach(b=>b.onclick=()=>{let t=b.dataset.shift;shift={food:economy.food,machines:economy.machines};if(t==='both'){shift.food*=1.2;shift.machines*=1.2;markMission(4,10);$('shiftInsight').textContent='Outward shift: technology improves productivity in both industries, increasing maximum potential output of both goods.'}if(t==='food'){shift.food*=1.25;markMission(4,10);$('shiftInsight').textContent='Outward shift biased towards Food: technology raises the maximum output of Food, while Machines capacity is unchanged.'}if(t==='disaster'){shift.food*=.8;shift.machines*=.8;markMission(5,10);$('shiftInsight').textContent='Inward shift: the disaster destroys productive resources, reducing the economy’s potential output.'}if(t==='resources'){shift.food*=1.15;markMission(4,10);shift.machines*=1.15;$('shiftInsight').textContent='Outward shift: more productive resources increase the economy’s capacity to produce both goods.'}drawShift();save()});
 $('shiftReset').onclick=()=>{shift={food:economy.food,machines:economy.machines};$('shiftInsight').textContent='Back to the original production frontier.';drawShift();save()};
-$('buildDone').onclick=()=>{$('buildFeedback').textContent='Great. You designed a PPC. Next, move production along it and identify the opportunity cost.';document.querySelector('[data-tab="move"]').click()};
-$('finish').onclick=()=>{let count=['exit1','exit2','exit3','exit4'].filter(id=>$(id).value.trim().length>25).length;$('finishFeedback').textContent='You have developed '+count+' of 4 reflections. Strengthen any answer that needs more explanation or a specific example.';save()};
-document.querySelectorAll('textarea').forEach(e=>e.addEventListener('input',save));$('print').onclick=$('print2').onclick=()=>window.print();
+$('buildDone').onclick=()=>{markMission(1);$('buildFeedback').textContent='Great. You designed a PPC. Next, move production along it and identify the opportunity cost.';document.querySelector('[data-tab="move"]').click()};
+$('finish').onclick=()=>{let count=['exit1','exit2','exit3','exit4'].filter(id=>$(id).value.trim().length>25).length;$('finishFeedback').textContent='You have developed '+count+' of 4 reflections. Strengthen any answer that needs more explanation or a specific example.';
+if(count===4){markMission(6,20);$('finishFeedback').textContent+=' Mission 6 complete: you have supported an evaluation with written reasoning.'}save()};
+
+document.querySelectorAll('textarea').forEach(e=>e.addEventListener('input',save));
+$('scenario').onchange=resetScenarioState;
+document.querySelectorAll('[data-policy]').forEach(b=>b.onclick=()=>commitPolicy(b.dataset.policy));
+$('applyDecision').onclick=()=>{if(pendingPolicy)commitPolicy(pendingPolicy);else $('decisionOutcome').className='outcome show';};
+$('surpriseEvent').onclick=()=>{
+ let events=[
+  {f:.82,m:.92,t:'A major earthquake damages factories and transport links. Productive capacity contracts in both industries.'},
+  {f:1.18,m:1.05,t:'A breakthrough in agricultural science raises crop yields. The PPC expands mainly towards Food.'},
+  {f:1.04,m:1.2,t:'A new industrial process improves manufacturing productivity. The PPC expands mainly towards Machines.'},
+  {f:1.1,m:1.1,t:'A successful vocational training programme improves worker productivity across both sectors. The PPC expands.'}
+ ];
+ let e=events[Math.floor(Math.random()*events.length)];shift={food:economy.food*e.f,machines:economy.machines*e.m};drawShift();$('shiftInsight').textContent=e.t;$('decisionOutcome').className='outcome show';$('decisionOutcome').textContent=e.t+' Predict who benefits and what the opportunity cost of recovery might be.';save();
+};
+$('resetScenario').onclick=resetScenarioState;
+document.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>selectTab(b.dataset.goto));
+$('print').onclick=$('print2').onclick=()=>window.print();
 $('reset').onclick=()=>{if(!confirm('Reset the sandbox and clear saved responses?'))return;localStorage.removeItem(key);economy={food:100,machines:100,shape:2};shift={food:100,machines:100};production=50;inside=0;document.querySelectorAll('textarea').forEach(e=>e.value='');$('maxFood').value=100;$('maxMachines').value=100;$('shape').value=2;$('production').value=50;$('insideRatio').value=0;$('shiftInsight').textContent='Choose a change to see whether productive capacity increases or decreases.';update()};
-restore();update();
+restore();$('scenario').value=activeScenario;$('scenarioBrief').textContent=scenarioText[activeScenario];renderMissions();update();
 })();
 </script>
 </body>
