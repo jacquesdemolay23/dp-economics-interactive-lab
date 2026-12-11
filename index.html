@@ -16,7 +16,7 @@ select,input[type=number],textarea{width:100%;border:1px solid #bfc9d3;border-ra
 .metric{font-size:1.8rem;font-weight:750;letter-spacing:-.03em}.metric small{font-size:.85rem;font-weight:500;color:var(--muted);letter-spacing:0}.bar{height:12px;background:#e8edf1;border-radius:99px;overflow:hidden;margin:8px 0}.bar span{display:block;height:100%;background:var(--blue);width:50%;transition:width .2s}
 .step{border-left:3px solid var(--line);padding:4px 0 12px 14px;margin:8px 0}.step b{display:block;font-size:.9rem;color:var(--blue)}
 .pill{display:inline-block;padding:3px 8px;border-radius:99px;background:#edf1f5;color:#435365;font-size:.78rem;font-weight:700}
-footer{color:var(--muted);font-size:.85rem;text-align:center;padding:22px}
+footer{color:var(--muted);font-size:.85rem;text-align:center;padding:22px}.diagram-wrap{margin:18px 0 8px;padding:10px;border:1px solid var(--line);border-radius:12px;background:#fbfcfd;overflow:hidden}.diagram-wrap svg{display:block;width:100%;height:auto;min-width:0}.diagram-caption{font-size:.88rem;color:var(--muted);margin:8px 4px 2px}.diagram-wrap .node{fill:#fff;stroke:#225b91;stroke-width:2.5}.diagram-wrap .node-firm{stroke:#24734d}.diagram-wrap .node-title{font:700 21px system-ui,sans-serif;fill:#172536}.diagram-wrap .node-sub{font:14px system-ui,sans-serif;fill:#5b6877}.diagram-wrap .flow-label{font:700 15px system-ui,sans-serif}.diagram-wrap .real-line{stroke:#24734d;stroke-width:4;fill:none}.diagram-wrap .money-line{stroke:#b27622;stroke-width:4;fill:none;stroke-dasharray:9 5}.diagram-wrap .real-text{fill:#185a39}.diagram-wrap .money-text{fill:#80520f}.diagram-wrap .guide{font:13px system-ui,sans-serif;fill:#5b6877}@media(max-width:600px){.diagram-wrap{padding:4px}.diagram-wrap .node-title{font-size:19px}.diagram-wrap .flow-label{font-size:14px}}
 @media(max-width:600px){header{padding:24px 18px}.card{padding:16px}.tab{flex:1 1 42%}}
 </style>
 </head>
@@ -50,6 +50,40 @@ footer{color:var(--muted);font-size:.85rem;text-align:center;padding:22px}
   <div class="flow money"><b>Monetary flow ←</b> Firms pay wages, rent, interest and profit to households (factor incomes).</div>
   <div class="flow real"><b>Real flow ←</b> Firms supply goods and services to households.</div>
   <div class="flow money"><b>Monetary flow →</b> Households make consumer expenditure; this becomes revenue for firms.</div>
+  <div class="diagram-wrap">
+   <svg viewBox="0 0 760 390" role="img" aria-labelledby="cfd-title cfd-desc">
+    <title id="cfd-title">Two-sector circular flow diagram</title>
+    <desc id="cfd-desc">Households supply factors of production to firms and receive factor incomes. Firms supply goods and services to households, who pay consumer expenditure to firms. Solid green arrows show real flows; dashed amber arrows show monetary flows.</desc>
+    <defs>
+     <marker id="cf-real-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#24734d"/></marker>
+     <marker id="cf-money-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b27622"/></marker>
+    </defs>
+    <rect class="node" x="255" y="24" width="250" height="82" rx="14"/>
+    <text class="node-title" x="380" y="58" text-anchor="middle">HOUSEHOLDS</text>
+    <text class="node-sub" x="380" y="82" text-anchor="middle">Consume • supply factors</text>
+    <rect class="node node-firm" x="255" y="284" width="250" height="82" rx="14"/>
+    <text class="node-title" x="380" y="318" text-anchor="middle">FIRMS</text>
+    <text class="node-sub" x="380" y="342" text-anchor="middle">Produce • employ factors</text>
+    <path class="real-line" d="M270 100 C115 130 115 260 270 292" marker-end="url(#cf-real-arrow)"/>
+    <text class="flow-label real-text" x="24" y="174">REAL FLOW</text>
+    <text class="guide" x="24" y="195">Factors of production</text>
+    <text class="guide" x="24" y="214">land • labour • capital</text>
+    <text class="guide" x="24" y="233">• entrepreneurship</text>
+    <path class="money-line" d="M490 292 C645 260 645 130 490 100" marker-end="url(#cf-money-arrow)"/>
+    <text class="flow-label money-text" x="560" y="174">MONEY FLOW</text>
+    <text class="guide" x="560" y="195">Factor incomes</text>
+    <text class="guide" x="560" y="214">wages • rent</text>
+    <text class="guide" x="560" y="233">interest • profit</text>
+    <path class="money-line" d="M300 110 C225 145 225 245 300 280" marker-end="url(#cf-money-arrow)"/>
+    <text class="flow-label money-text" x="145" y="145">Consumer</text>
+    <text class="guide" x="145" y="164">expenditure</text>
+    <path class="real-line" d="M460 280 C535 245 535 145 460 110" marker-end="url(#cf-real-arrow)"/>
+    <text class="flow-label real-text" x="520" y="266">Goods &amp;</text>
+    <text class="guide" x="520" y="285">services</text>
+    <text class="guide" x="380" y="386" text-anchor="middle">Real flows move in the opposite direction to monetary flows.</text>
+   </svg>
+   <p class="diagram-caption">Read each arrow from its starting point to its arrowhead. Solid green = real flow; dashed amber = monetary flow.</p>
+  </div>
   <p class="muted">Try explaining why each pair of flows moves in opposite directions. The diagram is simplified: it shows the relationships, not every transaction in a real economy.</p>
  </div>
  <div class="card">
